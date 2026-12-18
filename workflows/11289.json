@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "workflow_id": 11289,
+  "workflow": {
+    "edges": [
+      {
+        "id": "e-60da86fb-a318-401c-908e-1a61d4ea350b-b58f476b-216c-491d-b24c-203ea5ec4843",
+        "data": {
+          "edge_type": "normal",
+          "loop_node_id": null
+        },
+        "type": "action",
+        "source": "60da86fb-a318-401c-908e-1a61d4ea350b",
+        "target": "b58f476b-216c-491d-b24c-203ea5ec4843",
+        "sourceHandle": "out",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-60da86fb-a318-401c-908e-1a61d4ea350b-7e110185-988f-448b-8bb8-1952738a5f67",
+        "data": {
+          "edge_type": "normal",
+          "loop_node_id": null
+        },
+        "type": "action",
+        "source": "60da86fb-a318-401c-908e-1a61d4ea350b",
+        "target": "7e110185-988f-448b-8bb8-1952738a5f67",
+        "sourceHandle": "out",
+        "targetHandle": "in"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "60da86fb-a318-401c-908e-1a61d4ea350b",
+        "data": {
+          "icon": "https://s3.ap-south-1.amazonaws.com/y0-uat-assets/y0-uploads/tools/12/Webhook.svg",
+          "color": "#E6E7EC",
+          "label": "Form Response Received",
+          "value": {
+            "url": "https://uiapi-uat.y0.dev/y0-service/api/v1/webhook-test",
+            "path": "ae2bc978-7fbc-5dbe-a8b8-17db13bf6442",
+            "operation": "1",
+            "httpMethod": "POST",
+            "propertyName": "none",
+            "responseMode": "onReceived",
+            "webhook_urls": "test_url",
+            "execution_setting": {
+              "notes": "",
+              "on_error": "stop_workflow",
+              "max_retries": 2,
+              "execute_once": false,
+              "retry_on_fail": false,
+              "always_output_data": false,
+              "wait_between_tries": 1000,
+              "display_note_in_flow": false
+            }
+          },
+          "actionId": "12",
+          "operation": "1",
+          "description": "Starts the workflow when a webhook is called",
+          "resourceName": null
+        },
+        "type": "WEBHOOK",
+        "events": {},
+        "dragging": false,
+        "isParent": false,
+        "position": {
+          "x": 80,
+          "y": 240
+        },
+        "resizing": false,
+        "selected": false,
+        "dimensions": {
+          "width": 320,
+          "height": 66
+        },
+        "parameters": {
+          "url": "https://uiapi-uat.y0.dev/y0-service/api/v1/webhook-test",
+          "path": "ae2bc978-7fbc-5dbe-a8b8-17db13bf6442",
+          "operation": "1",
+          "httpMethod": "POST",
+          "propertyName": "none",
+          "responseMode": "onReceived",
+          "webhook_urls": "test_url",
+          "execution_setting": {
+            "notes": "",
+            "on_error": "stop_workflow",
+            "max_retries": 2,
+            "execute_once": false,
+            "retry_on_fail": false,
+            "always_output_data": false,
+            "wait_between_tries": 1000,
+            "display_note_in_flow": false
+          }
+        },
+        "selectable": false,
+        "initialized": false,
+        "handleBounds": {
+          "source": [
+            {
+              "x": 316.20001220703125,
+              "y": 30.050018310546875,
+              "id": "out",
+              "type": "source",
+              "width": 6,
+              "height": 6,
+              "nodeId": "60da86fb-a318-401c-908e-1a61d4ea350b",
+              "position": "right"
+            }
+          ],
+          "target": null
+        },
+        "trigger_type": 1,
+        "nodeTypeActions": "trigger",
+        "computedPosition": {
+          "x": 80,
+          "y": 240,
+          "z": 0
+        }
+      },
+      {
+        "id": "b58f476b-216c-491d-b24c-203ea5ec4843",
+        "data": {
+          "icon": "https://s3.ap-south-1.amazonaws.com/y0-uat-assets/y0-uploads/tools/7/Slack.svg",
+          "color": "#E6E7EC",
+          "label": "Notify Me",
+          "value": {
+            "to": "user",
+            "text": "New form response received:\nName: {{$json.name}}\nEmail: {{$json.email}}\nMessage: {{$json.notes}}",
+            "type": "text",
+            "resource": "message",
+            "operation": "send",
+            "credential_id": null,
+            "execution_setting": {
+              "notes": "",
+              "on_error": "stop_workflow",
+              "max_retries": 2,
+              "execute_once": false,
+              "retry_on_fail": false,
+              "always_output_data": false,
+              "wait_between_tries": 1000,
+              "display_note_in_flow": false
+            }
+          },
+          "actionId": "7",
+          "operation": {
+            "mode": "fixed",
+            "value": "send"
+          },
+          "description": "Send messages and manage channels.",
+          "resourceName": {
+            "mode": "fixed",
+            "value": "message"
+          },
+          "configuration": {
+            "validationErrors": [
+              "Credentials"
+            ],
+            "execution_setting": {}
+          }
+        },
+        "type": "SLACK",
+        "events": {},
+        "dragging": false,
+        "isParent": false,
+        "position": {
+          "x": 510,
+          "y": 112
+        },
+        "resizing": false,
+        "selected": false,
+        "dimensions": {
+          "width": 320,
+          "height": 66
+        },
+        "parameters": {
+          "to": "user",
+          "text": "New form response received:\nName: {{$json.name}}\nEmail: {{$json.email}}\nMessage: {{$json.notes}}",
+          "type": "text",
+          "resource": "message",
+          "operation": "send",
+          "credential_id": null,
+          "execution_setting": {
+            "notes": "",
+            "on_error": "stop_workflow",
+            "max_retries": 2,
+            "execute_once": false,
+            "retry_on_fail": false,
+            "always_output_data": false,
+            "wait_between_tries": 1000,
+            "display_note_in_flow": false
+          }
+        },
+        "selectable": false,
+        "initialized": false,
+        "handleBounds": {
+          "source": [
+            {
+              "x": 316.20001220703125,
+              "y": 30.050018310546875,
+              "id": "out",
+              "type": "source",
+              "width": 6,
+              "height": 6,
+              "nodeId": "b58f476b-216c-491d-b24c-203ea5ec4843",
+              "position": "right"
+            }
+          ],
+          "target": [
+            {
+              "x": -2.199981689453125,
+              "y": 30.050018310546875,
+              "id": "in",
+              "type": "target",
+              "width": 6,
+              "height": 6,
+              "nodeId": "b58f476b-216c-491d-b24c-203ea5ec4843",
+              "position": "left"
+            }
+          ]
+        },
+        "trigger_type": null,
+        "configuration": {
+          "validationErrors": [
+            "Credentials"
+          ],
+          "execution_setting": {}
+        },
+        "nodeTypeActions": "action",
+        "computedPosition": {
+          "x": 510,
+          "y": 112,
+          "z": 0
+        }
+      },
+      {
+        "id": "7e110185-988f-448b-8bb8-1952738a5f67",
+        "data": {
+          "icon": "https://s3.ap-south-1.amazonaws.com/y0-uat-assets/y0-uploads/tools/116/Googlesheets.svg",
+          "color": "#E6E7EC",
+          "label": "Log Response",
+          "value": {
+            "mapping": "automatic",
+            "options": [],
+            "resource": "sheet_within_document",
+            "operation": "append_row",
+            "credential_id": null,
+            "fan_out_enabled": true,
+            "execution_setting": {
+              "notes": "",
+              "on_error": "stop_workflow",
+              "max_retries": 2,
+              "execute_once": false,
+              "retry_on_fail": false,
+              "always_output_data": false,
+              "wait_between_tries": 1000,
+              "display_note_in_flow": false
+            }
+          },
+          "actionId": "116",
+          "operation": {
+            "mode": "fixed",
+            "value": "append_row"
+          },
+          "description": "Read, write, and update spreadsheet data.",
+          "resourceName": {
+            "mode": "fixed",
+            "value": "sheet_within_document"
+          }
+        },
+        "type": "GOOGLE SHEETS",
+        "events": {},
+        "dragging": false,
+        "isParent": false,
+        "position": {
+          "x": 510,
+          "y": 367
+        },
+        "resizing": false,
+        "selected": false,
+        "dimensions": {
+          "width": 320,
+          "height": 66
+        },
+        "parameters": {
+          "mapping": "automatic",
+          "options": [],
+          "resource": "sheet_within_document",
+          "operation": "append_row",
+          "credential_id": null,
+          "fan_out_enabled": true,
+          "execution_setting": {
+            "notes": "",
+            "on_error": "stop_workflow",
+            "max_retries": 2,
+            "execute_once": false,
+            "retry_on_fail": false,
+            "always_output_data": false,
+            "wait_between_tries": 1000,
+            "display_note_in_flow": false
+          }
+        },
+        "selectable": false,
+        "initialized": false,
+        "handleBounds": {
+          "source": [
+            {
+              "x": 316.20001220703125,
+              "y": 30.050018310546875,
+              "id": "out",
+              "type": "source",
+              "width": 6,
+              "height": 6,
+              "nodeId": "7e110185-988f-448b-8bb8-1952738a5f67",
+              "position": "right"
+            }
+          ],
+          "target": [
+            {
+              "x": -2.199981689453125,
+              "y": 30.050018310546875,
+              "id": "in",
+              "type": "target",
+              "width": 6,
+              "height": 6,
+              "nodeId": "7e110185-988f-448b-8bb8-1952738a5f67",
+              "position": "left"
+            }
+          ]
+        },
+        "trigger_type": null,
+        "nodeTypeActions": "action",
+        "computedPosition": {
+          "x": 510,
+          "y": 367,
+          "z": 0
+        }
+      }
+    ],
+    "notes": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  }
+}
